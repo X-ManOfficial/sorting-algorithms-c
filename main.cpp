@@ -6,18 +6,28 @@
 #include "sort3.h"
 #include "sort4.h"
 #include "sort5.h"
+#include "input_valid.h"
 
 int main() {
     int n, a, b;
 
     printf("Enter the size of the array: ");
-    scanf("%d", &n);
+    if (input_valid(&n, 0, '\0') == 0)
+        return 0;
+    if (n <= 0 || n > 1000) {
+        printf("Invalid input: the array size must be between 1 and 1000!\n");
+        return 0; }
 
     printf("Enter the lower bound of the acceptable numbers in the array: ");
-    scanf("%d", &a);
+    if (input_valid(&a, 0, '\0') == 0)
+        return 0;
 
     printf("Enter the upper bound of the acceptable numbers in the array: ");
-    scanf("%d", &b);
+    if (input_valid(&b, 0, '\0') == 0)
+        return 0;
+    if (b < a) {
+        printf("Invalid input: the upper boundary must be greater than the lower one!\n");
+        return 0; }
 
     int Mass[n], i, is_sorted = 1;
     clock_t start, end;

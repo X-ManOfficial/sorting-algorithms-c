@@ -4,6 +4,7 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        input_valid.cpp \
         main.cpp \
         sort1.cpp \
         sort2.cpp \
@@ -12,6 +13,7 @@ SOURCES += \
         sort5.cpp
 
 HEADERS += \
+    input_valid.h \
     sort1.h \
     sort2.h \
     sort3.h \
