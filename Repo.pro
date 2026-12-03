@@ -6,6 +6,7 @@ CONFIG -= qt
 SOURCES += \
         input_valid.cpp \
         main.cpp \
+        opt_sorting.cpp \
         sort1.cpp \
         sort2.cpp \
         sort3.cpp \
@@ -14,6 +15,7 @@ SOURCES += \
 
 HEADERS += \
     input_valid.h \
+    opt_sorting.h \
     sort1.h \
     sort2.h \
     sort3.h \
