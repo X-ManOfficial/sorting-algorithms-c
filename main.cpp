@@ -1,11 +1,18 @@
 #include <stdio.h>
 #include "sort1.h"
+#include "sort2.h"
 
 int main() {
     int Mass_1[10] = {-1007, 0, 13, -666, -999, -0, 123, 128, 1, -98};
     simplest_sorting(Mass_1, 10);
     for (int i = 0; i < 10; i++)
         printf("%d ", Mass_1[i]);
+    printf("\n");
+
+    int Mass_2[10] = {-1007, 0, 13, -666, -999, -0, 123, 128, 1, -98};
+    exchange_sorting(Mass_2, 10);
+    for (int i = 0; i < 10; i++)
+        printf("%d ", Mass_2[i]);
     printf("\n");
 
     return 0; }
