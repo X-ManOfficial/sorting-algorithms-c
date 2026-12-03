@@ -3,6 +3,7 @@
 #include "sort2.h"
 #include "sort3.h"
 #include "sort4.h"
+#include "sort5.h"
 
 int main() {
     int Mass_1[10] = {-1007, 0, 13, -666, -999, -0, 123, 128, 1, -98};
@@ -27,6 +28,13 @@ int main() {
     selection_sorting(Mass_4, 10);
     for (int i = 0; i < 10; i++)
         printf("%d ", Mass_4[i]);
+    printf("\n");
+
+    int Mass_5[10] = {-1007, 0, 13, -666, -999, -0, 123, 128, 1, -98};
+    int Aux[10];
+    merge_sorting(Mass_5, Aux, 0, 9);
+    for (int i = 0; i < 10; i++)
+        printf("%d ", Mass_5[i]);
     printf("\n");
 
     return 0; }
