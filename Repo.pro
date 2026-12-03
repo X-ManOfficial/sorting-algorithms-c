@@ -6,8 +6,10 @@ CONFIG -= qt
 SOURCES += \
         main.cpp \
         sort1.cpp \
-        sort2.cpp
+        sort2.cpp \
+        sort3.cpp
 
 HEADERS += \
     sort1.h \
-    sort2.h
+    sort2.h \
+    sort3.h
