@@ -4,14 +4,14 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
-        input_valid.cpp \
-        main.cpp \
-        opt_sorting.cpp \
-        sort1.cpp \
-        sort2.cpp \
-        sort3.cpp \
-        sort4.cpp \
-        sort5.cpp
+        input_valid.c \
+        main.c \
+        opt_sorting.c \
+        sort1.c \
+        sort2.c \
+        sort3.c \
+        sort4.c \
+        sort5.c
 
 HEADERS += \
     input_valid.h \
