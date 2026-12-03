@@ -11,6 +11,7 @@ The collection of sorting algorithm implementations in C.
 
 ## Features
 - Random array generation with user-defined size and value range.
+- Selection of the sorting algorithm directly in the program (menu with options 1–5).
 - Input validation and error handling.
 - Execution time measurement using `clock()`.
 - Verification of sorting correctness.
@@ -29,9 +30,9 @@ The program includes three predefined test arrays:
 Each test checks whether the sorting algorithm produces a correctly ordered sequence.
 
 ## Build and Run
-Assuming the source file is named `sorting.c`:
+Assuming the project files are `main.c`, `sort1.c`–`sort5.c`, `input_valid.c` and `opt_sorting.c`:
 ```bash
-gcc -std=c99 -O2 -o sorting sorting.c
+gcc -std=c99 -O2 -o sorting main.c sort1.c sort2.c sort3.c sort4.c sort5.c input_valid.c opt_sorting.c
 ./sorting
 ```
 On Windows (MinGW), run:
@@ -44,7 +45,8 @@ The program prompts the user to enter:
 1. Array size (from 1 to 1000).
 2. Lower bound of the random number range.
 3. Upper bound of the random number range (must be >= lower bound).
-After validating the input, it generates an array, sorts it, verifies the result, and displays the execution time.
+4. The sorting algorithm to use (1 — Simplest, 2 — Exchange, 3 — Insertion, 4 — Selection, 5 — Merge).
+After validating the input, it generates an array, sorts it with the chosen algorithm, verifies the result, and displays the execution time.
 > **Note:** Only spaces and tabs are allowed after the entered numbers. Any other character causes the program to exit with an error.
 
 ## Example Output
@@ -52,27 +54,23 @@ After validating the input, it generates an array, sorts it, verifies the result
 Enter the size of the array: 10
 Enter the lower bound of the acceptable numbers in the array: -5
 Enter the upper bound of the acceptable numbers in the array: 5
+Enter the sorting algorithm:
+1. Simplest
+2. Exchange
+3. Insertion
+4. Selection
+5. Merge
+...2
+
 The initial array: {3, -1, 5, 0, 4, -3, 2, -5, 1, -2}
 The new array: {-5, -3, -2, -1, 0, 1, 2, 3, 4, 5}
 Sorted: yes
-Time spent: ~0.002 sec
+Time spent: ~0 sec
 
 TESTING:
 {5, 4, 3, 2, 1} -> {1, 2, 3, 4, 5}   sorted: yes   time: ~0 sec
 {3, 1, 4, 1, 2} -> {1, 1, 2, 3, 4}   sorted: yes   time: ~0 sec
 {1, 2, 3, 4, 5} -> {1, 2, 3, 4, 5}   sorted: yes   time: ~0 sec
-```
-
-## Selecting the sorting algorithm
-The algorithm used in the main program can be selected by uncommenting the corresponding function call in `main()` and commenting out the others. The same applies to the test block.
-Example:
-```c
-// simplest_sorting(Mass, n);
-exchange_sorting(Mass, n);
-// insertion_sorting(Mass, n);
-// selection_sorting(Mass, n);
-/* int Aux[n];
-   merge_sorting(Mass, Aux, 0, n - 1); */
 ```
 
 ## Timing Accuracy Note
@@ -82,3 +80,4 @@ The precision of `clock()` depends on the system and C library implementation. V
 All sorting algorithms operate directly on integer arrays.
 Merge Sort additionally uses an auxiliary array.
 The program uses VLAs for dynamic sizing based on user input.
+The algorithm is selected at runtime through `opt_sorting()`, which dispatches the call to the corresponding implementation.
