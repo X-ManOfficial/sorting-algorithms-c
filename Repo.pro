@@ -4,6 +4,7 @@ CONFIG -= app_bundle
 CONFIG -= qt
 
 SOURCES += \
+        arrays.c \
         input_valid.c \
         main.c \
         opt_sorting.c \
@@ -14,6 +15,7 @@ SOURCES += \
         sort5.c
 
 HEADERS += \
+    arrays.h \
     input_valid.h \
     opt_sorting.h \
     sort1.h \

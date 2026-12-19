@@ -1,6 +1,9 @@
+#include <stdio.h>
 #include "input_valid.h"
 
-int input_valid(int *num, int par, char c) {
+int input_valid(int *num) {
+    int par;
+    char c;
     par = scanf("%d", num);
     if (par != 1) {
         printf("Invalid input: need to enter an integer!\n");
