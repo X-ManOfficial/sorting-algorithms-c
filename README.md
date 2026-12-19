@@ -11,16 +11,17 @@ The collection of sorting algorithm implementations in C.
 
 ## Features
 - Random array generation with user-defined size and value range.
-- Selection of the sorting algorithm directly in the program (menu with options 1–5).
+- Every algorithm runs on the same array (fresh copy for each), so their results are directly comparable.
 - Input validation and error handling.
 - Execution time measurement using `clock()`.
+- Per-algorithm statistics: number of comparisons, swaps and execution time.
 - Verification of sorting correctness.
 - Testing with predefined arrays, including reverse-sorted, unsorted, and already sorted sequences.
 
 ## Requirements
 - C compiler.
 - Standard C library.
-- C99 or later (required for VLA).
+- C99 or later.
 
 ## Testing
 The program includes three predefined test arrays:
@@ -30,9 +31,9 @@ The program includes three predefined test arrays:
 Each test checks whether the sorting algorithm produces a correctly ordered sequence.
 
 ## Build and Run
-Assuming the project files are `main.c`, `sort1.c`–`sort5.c`, `input_valid.c` and `opt_sorting.c`:
+Assuming the project files are `main.c`, `sort1.c`–`sort5.c`, `arrays.c`, `input_valid.c`, `opt_sorting.c`:
 ```bash
-gcc -std=c99 -O2 -o sorting main.c sort1.c sort2.c sort3.c sort4.c sort5.c input_valid.c opt_sorting.c
+gcc -std=c99 -O2 -o sorting main.c sort1.c sort2.c sort3.c sort4.c sort5.c input_valid.c opt_sorting.c arrays.c
 ./sorting
 ```
 On Windows (MinGW), run:
@@ -45,8 +46,7 @@ The program prompts the user to enter:
 1. Array size (from 1 to 1000).
 2. Lower bound of the random number range.
 3. Upper bound of the random number range (must be >= lower bound).
-4. The sorting algorithm to use (1 — Simplest, 2 — Exchange, 3 — Insertion, 4 — Selection, 5 — Merge).
-After validating the input, it generates an array, sorts it with the chosen algorithm, verifies the result, and displays the execution time.
+After validating the input, it generates a random array, runs all five sorting algorithms on identical copies of it, and prints a comparison table (comparisons, swaps, execution time, sorted check) for each.
 > **Note:** Only spaces and tabs are allowed after the entered numbers. Any other character causes the program to exit with an error.
 
 ## Example Output
@@ -54,23 +54,32 @@ After validating the input, it generates an array, sorts it with the chosen algo
 Enter the size of the array: 10
 Enter the lower bound of the acceptable numbers in the array: -5
 Enter the upper bound of the acceptable numbers in the array: 5
-Enter the sorting algorithm:
-1. Simplest
-2. Exchange
-3. Insertion
-4. Selection
-5. Merge
-...2
 
 The initial array: {3, -1, 5, 0, 4, -3, 2, -5, 1, -2}
-The new array: {-5, -3, -2, -1, 0, 1, 2, 3, 4, 5}
-Sorted: yes
-Time spent: ~0 sec
+
+Algorithm     Comparisons     Swaps   Time, sec  Sorted
+Simplest              28         14    0.000001     yes
+Exchange              22         14    0.000001     yes
+Insertion             22         14    0.000001     yes
+Selection             45          8    0.000002     yes
+Merge                 23         36    0.000003     yes
+
+The sorted array: {-5, -3, -2, -1, 0, 1, 2, 3, 4, 5}
 
 TESTING:
-{5, 4, 3, 2, 1} -> {1, 2, 3, 4, 5}   sorted: yes   time: ~0 sec
-{3, 1, 4, 1, 2} -> {1, 1, 2, 3, 4}   sorted: yes   time: ~0 sec
-{1, 2, 3, 4, 5} -> {1, 2, 3, 4, 5}   sorted: yes   time: ~0 sec
+
+Test 1: {5, 4, 3, 2, 1}
+Algorithm     Comparisons     Swaps   Time, sec  Sorted
+Simplest              24         10    0.000001     yes
+Exchange              10         10    0.000000     yes
+Insertion             10         10    0.000000     yes
+Selection             10          2    0.000001     yes
+Merge                  5         12    0.000001     yes
+
+Test 2: {3, 1, 4, 1, 2}
+...
+
+Test 3: {1, 2, 3, 4, 5}
 ```
 
 ## Timing Accuracy Note
@@ -79,5 +88,11 @@ The precision of `clock()` depends on the system and C library implementation. V
 ## Implementation Details
 All sorting algorithms operate directly on integer arrays.
 Merge Sort additionally uses an auxiliary array.
-The program uses VLAs for dynamic sizing based on user input.
-The algorithm is selected at runtime through `opt_sorting()`, which dispatches the call to the corresponding implementation.
+- Each algorithm reports the exact number of comparisons and swaps it
+  performs, counted through pointer parameters (`int *comp`, `int *swp`).
+- `opt_sorting()` dispatches the call to the corresponding implementation;
+  the benchmark invokes it for each algorithm in turn.
+- Array generation (`CreateDArray()` in `arrays.c`) allocates memory with
+  `malloc`; the caller is responsible for freeing it.
+- The benchmark copies the original array before every run, so all
+  algorithms start from identical input.
